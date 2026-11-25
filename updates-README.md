@@ -1,20 +1,6 @@
 # Managed connector update feed (frozen)
 
-This feed is frozen. Connectors now ship on npm as `@withlaplace/<id>` packages
-(see "Release a connector" in [README.md](README.md)), and new connector versions
-are no longer added here. `updates/stable.json`, `updates/stable.json.sig`,
-`updates/acceptance/` and `updates/artifacts/` stay exactly as they are because
-already-installed Desktop and Laplace Local versions still read them: do not add,
-edit, re-sign, move or delete any of these files. The MCPB build and release
-scripts that produced them (`build-bundle.mjs`, `release-connector.mjs`,
-`build-slack-ready.py`, `bundle-archive.py`, `publish-releases.py`) have been
-retired.
-
-To release a connector now, publish it with
-`npm run publish:npm -- <id> <version> --otp <code>` from a clean `origin/main`,
-then update the catalog entry's `version` and `acceptance` in
-`catalog/local-mcp-bundles.json`. npm versions are immutable, so a fix always gets
-a new version.
+The device-local update feed and npm connector versions are frozen. Installed clients still read the signed catalog, signatures, acceptance records, and artifacts at the published locations. For supported hosted connections, see the [migration guide](https://withlaplace.com/docs#migrate-local-library-connectors-to-the-laplace-extension).
 
 ## What installed clients read
 
