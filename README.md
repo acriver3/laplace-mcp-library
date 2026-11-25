@@ -1,5 +1,7 @@
 # Laplace MCP Library
 
+**Device-local connector releases have ended.** For supported provider and browser workflows, see the [Connect migration guide](https://withlaplace.com/docs#migrate-local-library-connectors-to-the-laplace-extension). The catalog and compatibility notes below describe historical releases.
+
 The home for Laplace-maintained local MCP source code. Connectors are published
 to npm as `@withlaplace/<id>` packages, and [Laplace Desktop](https://github.com/acriver3/laplace-desktop)
 installs the version named in [the catalog](catalog/local-mcp-bundles.json).
@@ -63,38 +65,9 @@ platform containing only its cross-compiled Go server, and npm installs the matc
 one. No credentials or browser profiles are shipped; keep sessions outside the
 package directory.
 
-## Release a connector
+## Historical releases
 
-Use Node 24+ and the connector's declared toolchain (Slack needs the Go version in
-`scripts/slack-runtime-lock.json`; set `GO_BINARY` if it is not `go` on PATH).
-Commit and push the reviewed source to `origin/main` first: `publish:npm` only
-publishes from a clean checkout whose HEAD is `origin/main`, and builds from
-`git archive` of `connectors/<id>`, so local files and sessions are never packaged.
-
-```sh
-npm ci --ignore-scripts
-npm run verify
-npm run publish:npm -- <id> <version> --dry-run
-npm run publish:npm -- <id> <version> --otp <code>
-```
-
-The script installs locked dependencies without scripts, builds and runs the
-connector's tests, renames the package to `@withlaplace/<id>`, converts its
-lockfile into `npm-shrinkwrap.json`, packs, publishes with lifecycle scripts
-disabled, and checks that the registry serves the same integrity. For Slack it
-also builds and publishes `@withlaplace/slack-mcp-server-<os>-<cpu>` for all four
-platforms first, at the same version, and pins them in the main package's
-shrinkwrap; if the one-time password expires midway, rerun the same command with a
-new code and it reuses platform packages already published from that commit.
-
-npm versions are immutable: a published version can never be replaced, so any fix
-gets a new version (for example `0.1.0-laplace.3`). After publishing, update the
-catalog entry's `version` (and the connector manifest's `version`), record
-`acceptance` for each platform actually tested or accepted with that version, then
-run `npm run verify` and `python3 scripts/verify.py --registry --strict` before
-pushing the catalog. A new version does not inherit acceptance; publish the
-package before pushing a catalog that references it. No GitHub Actions are
-configured by this library.
+Published versions are frozen. Existing npm tarballs, tags, catalogs, and update metadata remain available for installed clients.
 
 ## Historical MCPB releases
 
